@@ -1,230 +1,252 @@
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b35">
-<title>NEST PASS | STUDENTOWER</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101b35'/%3E%3Cpath d='M25 75V25L75 75V25' fill='none' stroke='%234bd7f5' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>NESTY – Dein neues Zuhause</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101b35'/%3E%3Cpath d='M20 75V25L80 75V25' fill='none' stroke='%234bd7f5' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-:root{--navy:#101b35;--blue:#2563eb;--cyan:#4bd7f5;--bg:#f3f6fc;--text:#17233d;--muted:#75819a;--white:#fff;--line:#e7ebf3;--green:#16a36a;--red:#e44d61}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.app{min-height:100vh;display:flex}
-.sidebar{width:245px;background:var(--navy);color:white;padding:25px 16px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}
-.brand{display:flex;align-items:center;gap:12px;padding:0 10px 32px}
-.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#4bd7f5,#2871ee);display:grid;place-items:center;font-size:27px;font-weight:900;color:white}
-.brand strong{font-size:18px;letter-spacing:1px}
-.brand small{display:block;color:#aab8d2;font-size:10px;letter-spacing:2px;margin-top:3px}
-.nav-label{font-size:10px;color:#8291ad;letter-spacing:2px;padding:12px}
-.nav button{width:100%;border:0;background:transparent;color:#bac6db;text-align:left;padding:13px 14px;border-radius:11px;margin:3px 0;font-size:14px;display:flex;gap:12px;align-items:center}
-.nav button:hover,.nav button.active{background:#263858;color:white}
-.nav button.active{box-shadow:inset 3px 0 var(--cyan)}
-.side-bottom{margin-top:auto;color:#8291ad;font-size:11px;padding:15px}
-.main{margin-left:245px;width:calc(100% - 245px);padding:30px 4%;max-width:1600px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
-.topbar h1{font-size:25px;margin:0}
-.topbar p{color:var(--muted);margin:6px 0 0;font-size:13px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#dff7ff;color:#176b9b;display:grid;place-items:center;font-weight:800}
-.page{display:none}.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:17px}
-.card{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 5px 20px #162b4b08}
-.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
-.hero{background:linear-gradient(120deg,#142443,#2455a1);color:white;border:0;position:relative;overflow:hidden;padding:32px}
-.hero:after{content:"N";position:absolute;right:35px;top:-40px;font-size:210px;font-weight:900;color:#ffffff0b}
-.hero h2{font-size:28px;margin:0 0 10px}.hero p{color:#d5e4ff;max-width:490px;line-height:1.6}
-.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:650;font-size:13px}
-.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn.light{background:white;color:var(--navy)}
-.btn.soft{background:#eaf1ff;color:#2455a1}
-.btn.red{background:#fff0f1;color:var(--red)}
-.btn.green{background:#e5f8ef;color:#168457}
-.btn.small{padding:7px 10px;font-size:12px}
-.section-title{font-size:17px;margin:0 0 16px}
-.stat{display:flex;align-items:center;justify-content:space-between}
-.stat small{color:var(--muted)}.stat strong{font-size:28px;display:block;margin-top:8px}
-.stat-icon{width:43px;height:43px;border-radius:13px;background:#edf5ff;display:grid;place-items:center;font-size:20px}
-.muted{color:var(--muted);font-size:13px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
-.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #dfe5ef;border-radius:9px;background:#fff;outline:none;color:var(--text)}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
-.field textarea{min-height:95px;resize:vertical}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.item{padding:14px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}
-.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf2ff;color:#285bb3;font-size:11px;font-weight:700}
-.tag.green{background:#e3f7ed;color:#168457}.tag.orange{background:#fff4df;color:#a66b08}.tag.red{background:#fff0f1;color:#d34859}
-.empty{text-align:center;padding:35px 10px;color:var(--muted)}
-.empty b{display:block;color:var(--text);margin-bottom:7px}
-.points{font-size:42px;font-weight:850;color:#2455a1}
-.progress{height:9px;border-radius:20px;background:#e8edf5;overflow:hidden;margin:12px 0}
-.progress div{height:100%;background:linear-gradient(90deg,#4bd7f5,#2871ee);width:35%}
-.space{height:10px}
-.mobile-head{display:none}
-.toast{position:fixed;bottom:22px;right:22px;background:#142443;color:white;padding:13px 18px;border-radius:12px;box-shadow:0 8px 30px #0002;z-index:20;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}
-.toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:850px){.sidebar{width:70px;padding:18px 8px}.brand{padding:0 5px 25px}.brand div:last-child,.nav-label,.nav button span,.side-bottom{display:none}.nav button{justify-content:center;padding:14px 5px;font-size:19px}.main{margin-left:70px;width:calc(100% - 70px);padding:22px 18px}.span-8,.span-6,.span-4{grid-column:span 12}}
-@media(max-width:520px){.main{padding:17px 12px}.topbar h1{font-size:21px}.hero{padding:23px}.hero h2{font-size:23px}.form-grid{grid-template-columns:1fr}.sidebar{width:58px}.main{margin-left:58px;width:calc(100% - 58px)}}
+:root{--navy:#101b35;--blue:#2763c7;--cyan:#62d9ed;--bg:#f6f8fc;--text:#17233c;--muted:#6e7b91;--white:#fff;--line:#e6ebf3}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:white}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:900;letter-spacing:2px;color:var(--navy)}
+.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:white;display:grid;place-items:center;font-size:27px}
+nav{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:bold}
+nav a:hover{color:var(--blue)}
+.cta{background:var(--blue);color:white;padding:13px 20px;border-radius:9px;font-weight:bold;border:0;display:inline-block}
+.cta:hover{background:#194da7;transform:translateY(-2px)}
+.menu-btn{display:none;border:0;background:none;font-size:25px}
+.hero{min-height:570px;padding:90px 8%;display:flex;align-items:center;color:white;background:linear-gradient(115deg,#101b35 0%,#1d3765 60%,#2866a6 100%);position:relative;overflow:hidden}
+.hero:after{content:"N";position:absolute;right:9%;top:-90px;font-size:520px;font-weight:900;color:#ffffff0b;pointer-events:none}
+.hero-content{max-width:660px;position:relative;z-index:1}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:3px;font-weight:bold;text-transform:uppercase}
+.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;margin:20px 0}
+.hero p{font-size:18px;line-height:1.8;color:#dce7f8;max-width:570px}
+.hero .cta{background:var(--cyan);color:var(--navy);margin-top:16px}
+.hero .secondary{display:inline-block;margin-left:17px;color:white;font-size:14px}
+section{padding:85px 8%}
+.section-head{text-align:center;max-width:700px;margin:0 auto 42px}
+.section-head h2{font-size:36px;margin:12px 0;color:var(--navy)}
+.section-head p{color:var(--muted);line-height:1.7}
+.eyebrow.dark{color:var(--blue)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature{padding:28px;border:1px solid var(--line);border-radius:17px;background:white;transition:.2s}
+.feature:hover{transform:translateY(-5px);box-shadow:0 15px 35px #142c5012}
+.feature-icon{font-size:30px;width:57px;height:57px;display:grid;place-items:center;border-radius:15px;background:#edf5ff;margin-bottom:20px}
+.feature h3{margin:0 0 10px;color:var(--navy)}
+.feature p{color:var(--muted);line-height:1.7;font-size:14px}
+.rooms{background:var(--bg)}
+.room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.room{background:white;border-radius:17px;overflow:hidden;border:1px solid var(--line)}
+.room-art{height:190px;display:grid;place-items:center;font-size:70px;background:linear-gradient(135deg,#d9efff,#edf3ff)}
+.room:nth-child(2) .room-art{background:linear-gradient(135deg,#e1f4ec,#eaf5ff)}
+.room:nth-child(3) .room-art{background:linear-gradient(135deg,#f3e8ff,#e5f1ff)}
+.room-content{padding:23px}
+.room-content h3{margin:0 0 10px}
+.room-content p{color:var(--muted);font-size:14px;line-height:1.6}
+.price{font-size:13px;color:var(--blue);font-weight:bold;margin-top:17px}
+.included{background:var(--navy);color:white}
+.included .section-head h2{color:white}
+.included .section-head p{color:#c1cee2}
+.included-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.included-item{padding:22px 14px;text-align:center;border:1px solid #ffffff20;border-radius:14px;background:#ffffff09}
+.included-item div{font-size:29px;margin-bottom:12px}
+.included-item b{font-size:14px}
+.community{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.community-art{min-height:350px;border-radius:22px;background:linear-gradient(140deg,#d8efff,#e7e5ff);display:grid;place-items:center;font-size:115px}
+.community h2{font-size:36px;color:var(--navy)}
+.community p{color:var(--muted);line-height:1.8}
+.community ul{padding-left:20px;line-height:2.2}
+.prices{background:#f6f8fc}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price-card{background:white;border:1px solid var(--line);padding:28px;border-radius:17px}
+.price-card.featured{border:2px solid var(--blue);box-shadow:0 12px 35px #2456a51a}
+.price-card h3{margin-top:0}
+.price-card p{color:var(--muted);font-size:14px;line-height:1.7}
+.price-card ul{padding-left:18px;line-height:2;color:#43516a;font-size:14px}
+.price-note{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+.contact-grid h2{font-size:34px;color:var(--navy)}
+.contact-grid p{color:var(--muted);line-height:1.8}
+form{background:var(--bg);padding:27px;border-radius:17px}
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce3ed;border-radius:9px;background:white;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:100px;resize:vertical}
+form button{margin-top:18px;width:100%}
+footer{padding:35px 8%;background:#0b1429;color:#b9c5d9;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+footer strong{color:white;letter-spacing:2px}
+.notice{display:none;padding:13px;background:#e1f8ed;color:#176b49;border-radius:9px;margin-top:15px;font-size:13px}
+@media(max-width:850px){nav{display:none;position:absolute;top:78px;left:0;right:0;background:white;padding:20px 8%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu-btn{display:block}.features,.room-grid,.price-grid{grid-template-columns:1fr 1fr}.included-grid{grid-template-columns:1fr 1fr}.community{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}}
+@media(max-width:550px){header{padding:0 5%}.hero{padding:75px 7%;min-height:520px}.hero h1{font-size:43px}.hero p{font-size:16px}section{padding:65px 6%}.section-head h2,.community h2{font-size:29px}.features,.room-grid,.price-grid{grid-template-columns:1fr}.community-art{min-height:240px;font-size:85px}.hero .secondary{display:block;margin:20px 0 0}.included-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
- <div class="brand"><div class="logo">N</div><div><strong>NEST PASS</strong><small>STUDENTOWER</small></div></div>
- <div class="nav-label">MENU PRINCIPAL</div>
- <nav class="nav">
-  <button class="active" data-page="home"><span>⌂</span><span>Accueil</span></button>
-  <button data-page="badge"><span>▣</span><span>Mon badge</span></button>
-  <button data-page="bookings"><span>▦</span><span>Réservations</span></button>
-  <button data-page="points"><span>★</span><span>NEST Points</span></button>
-  <button data-page="reports"><span>⚑</span><span>Signalements</span></button>
-  <button data-page="groups"><span>♧</span><span>Groupes</span></button>
-  <button data-page="profile"><span>♙</span><span>Mon profil</span></button>
+
+<header>
+ <a href="#home" class="logo"><span class="logo-mark">N</span>NESTY</a>
+ <button class="menu-btn" onclick="toggleMenu()" aria-label="Menü öffnen">☰</button>
+ <nav id="nav">
+  <a href="#home" onclick="closeMenu()">Startseite</a>
+  <a href="#wohnungen" onclick="closeMenu()">Wohnungen</a>
+  <a href="#ausstattung" onclick="closeMenu()">Ausstattung</a>
+  <a href="#gemeinschaft" onclick="closeMenu()">Gemeinschaft</a>
+  <a href="#preise" onclick="closeMenu()">Preise</a>
+  <a href="#kontakt" class="cta" onclick="closeMenu()">Kontakt</a>
  </nav>
- <div class="side-bottom">NEST PASS • Version démo<br>© STUDENTOWER</div>
-</aside>
-<main class="main">
-<header class="topbar"><div><h1 id="pageTitle">Bienvenue sur NEST PASS</h1><p id="pageSub">Ton espace étudiant, tout simplement.</p></div><div class="avatar" id="avatar">E</div></header>
+</header>
 
-<section class="page active" id="home">
- <div class="grid">
-  <div class="card hero span-12">
-   <h2>Bienvenue chez toi 👋</h2>
-   <p>Ton logement, tes activités et ta vie étudiante réunis dans une seule application. Bienvenue dans l'expérience STUDENTOWER.</p>
-   <button class="btn light" onclick="showPage('bookings')">Réserver un espace →</button>
-  </div>
-  <div class="card span-4"><div class="stat"><div><small>Mes réservations</small><strong id="homeBookings">0</strong></div><div class="stat-icon">▦</div></div></div>
-  <div class="card span-4"><div class="stat"><div><small>Mes NEST Points</small><strong id="homePoints">120</strong></div><div class="stat-icon">★</div></div></div>
-  <div class="card span-4"><div class="stat"><div><small>Mon badge</small><strong style="font-size:19px" id="homeBadge">Actif</strong></div><div class="stat-icon">▣</div></div></div>
-  <div class="card span-6"><h3 class="section-title">Accès rapides</h3>
-   <div class="item row"><div><b>Réserver un espace</b><div class="muted">PC Zone, salle de sport...</div></div><button class="btn soft small" onclick="showPage('bookings')">Ouvrir</button></div>
-   <div class="item row"><div><b>Signaler un problème</b><div class="muted">Une anomalie dans la résidence ?</div></div><button class="btn soft small" onclick="showPage('reports')">Signaler</button></div>
-   <div class="item row"><div><b>Rejoindre un groupe</b><div class="muted">Rencontrer d'autres étudiants.</div></div><button class="btn soft small" onclick="showPage('groups')">Découvrir</button></div>
-  </div>
-  <div class="card span-6"><h3 class="section-title">Mon activité récente</h3><div id="activity"><div class="empty"><b>Tout est calme !</b>Tes activités apparaîtront ici.</div></div></div>
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">MEHR ALS NUR EIN ZUHAUSE</div>
+  <h1>Dein Leben.<br>Dein Raum.<br>Dein NESTY.</h1>
+  <p>Modernes Studentenwohnen, faire Preise und eine Gemeinschaft, die zusammenhält. Entdecke einen neuen Ort zum Leben, Lernen und Wohlfühlen.</p>
+  <a class="cta" href="#wohnungen">Unsere Wohnungen entdecken →</a>
+  <a class="secondary" href="#gemeinschaft">Mehr über NESTY erfahren ↓</a>
  </div>
 </section>
 
-<section class="page" id="badge">
- <div class="grid">
-  <div class="card span-6">
-   <h3 class="section-title">Mon badge NEST</h3>
-   <div style="background:linear-gradient(135deg,#142443,#2862b2);color:white;border-radius:17px;padding:25px;margin:15px 0">
-    <div class="row"><b style="letter-spacing:2px">STUDENTOWER</b><span style="font-size:24px">▣</span></div>
-    <div style="font-size:28px;font-weight:800;margin:32px 0 8px" id="badgeName">ÉTUDIANT</div>
-    <div class="row"><small>NEST PASS</small><small>MEMBER CARD</small></div>
-   </div>
-   <div class="row"><div><b>Statut du badge</b><div class="muted">Activation de démonstration</div></div><span class="tag green" id="badgeStatus">ACTIF</span></div>
-   <div class="space"></div><button class="btn soft" onclick="toggleBadge()">Activer / désactiver le badge</button>
-  </div>
-  <div class="card span-6"><h3 class="section-title">À quoi sert mon badge ?</h3>
-   <div class="item"><b>🚪 Accès à la résidence</b><p class="muted">Badge prévu pour les accès aux espaces autorisés.</p></div>
-   <div class="item"><b>🧺 Laverie</b><p class="muted">Identification lors de l'utilisation des machines.</p></div>
-   <div class="item"><b>★ NEST Points</b><p class="muted">Identification pour cumuler des points après un achat.</p></div>
-   <p class="muted">Version démo : ce badge ne commande aucun vrai accès.</p>
+<section id="vorteile">
+ <div class="section-head">
+  <div class="eyebrow dark">WARUM NESTY?</div>
+  <h2>Studentenleben, neu gedacht.</h2>
+  <p>Wir möchten Studierenden den Alltag erleichtern – mit einem Zuhause, das Komfort, Gemeinschaft und bezahlbares Wohnen verbindet.</p>
+ </div>
+ <div class="features">
+  <article class="feature"><div class="feature-icon">🏡</div><h3>Modernes Wohnen</h3><p>Gemütliche Wohnungen mit durchdachter Einrichtung und genügend Platz zum Leben.</p></article>
+  <article class="feature"><div class="feature-icon">💶</div><h3>Faire Preise</h3><p>Transparente Angebote und ein übersichtliches Preismodell ohne unnötige Überraschungen.</p></article>
+  <article class="feature"><div class="feature-icon">🤝</div><h3>Starke Gemeinschaft</h3><p>Lerne neue Menschen kennen, teile Erlebnisse und werde Teil einer offenen Gemeinschaft.</p></article>
+ </div>
+</section>
+
+<section class="rooms" id="wohnungen">
+ <div class="section-head">
+  <div class="eyebrow dark">DEIN NEUES ZUHAUSE</div>
+  <h2>Finde deinen Wohnraum.</h2>
+  <p>Ob allein oder gemeinsam – bei NESTY findest du den passenden Platz für deinen Alltag.</p>
+ </div>
+ <div class="room-grid">
+  <article class="room"><div class="room-art">🛏️</div><div class="room-content"><h3>Privates Studio</h3><p>Dein eigener Rückzugsort mit Privatsphäre und allem, was du brauchst.</p><div class="price">PRIVATSPHÄRE & KOMFORT</div></div></article>
+  <article class="room"><div class="room-art">🏠</div><div class="room-content"><h3>Gemeinsames Wohnen</h3><p>Teile eine Wohnung mit anderen Studierenden und lerne neue Freunde kennen.</p><div class="price">GEMEINSAM LEBEN</div></div></article>
+  <article class="room"><div class="room-art">✨</div><div class="room-content"><h3>Komfort-Wohnen</h3><p>Mehr Platz und zusätzliche Möglichkeiten für deinen persönlichen Alltag.</p><div class="price">MEHR RAUM FÜR DICH</div></div></article>
+ </div>
+</section>
+
+<section id="ausstattung">
+ <div class="section-head">
+  <div class="eyebrow dark">ALLES AN EINEM ORT</div>
+  <h2>Mehr als vier Wände.</h2>
+  <p>Bei NESTY findest du viele Möglichkeiten, deinen Alltag abwechslungsreich zu gestalten.</p>
+ </div>
+ <div class="features">
+  <article class="feature"><div class="feature-icon">💻</div><h3>PC Zone</h3><p>Ein moderner Bereich zum Spielen, Arbeiten und gemeinsamen Entdecken.</p></article>
+  <article class="feature"><div class="feature-icon">🏋️</div><h3>Fitness & Sport</h3><p>Bleib aktiv und nutze die Sportmöglichkeiten direkt in deiner Residenz.</p></article>
+  <article class="feature"><div class="feature-icon">🎱</div><h3>Social Lounge</h3><p>Treffe Freunde, spiele eine Runde und genieße deine Freizeit.</p></article>
+  <article class="feature"><div class="feature-icon">☕</div><h3>NESTY Café</h3><p>Ein gemütlicher Treffpunkt für eine Pause, Snacks und Getränke.</p></article>
+  <article class="feature"><div class="feature-icon">📚</div><h3>Lernbereiche</h3><p>Ruhige Orte zum Lernen, Lesen und gemeinsamen Arbeiten.</p></article>
+  <article class="feature"><div class="feature-icon">🧺</div><h3>Waschraum</h3><p>Praktische Waschmöglichkeiten direkt in deiner Wohnanlage.</p></article>
+ </div>
+</section>
+
+<section class="included">
+ <div class="section-head">
+  <div class="eyebrow">EINFACHER STUDIEREN</div>
+  <h2>Wichtige Dinge. Ein Zuhause.</h2>
+  <p>Unser Ziel ist ein unkomplizierter Alltag mit praktischen Angeboten an einem Ort.</p>
+ </div>
+ <div class="included-grid">
+  <div class="included-item"><div>💧</div><b>Wasser</b></div>
+  <div class="included-item"><div>⚡</div><b>Strom</b></div>
+  <div class="included-item"><div>🔥</div><b>Heizung</b></div>
+  <div class="included-item"><div>📶</div><b>Internet</b></div>
+ </div>
+</section>
+
+<section id="gemeinschaft">
+ <div class="community">
+  <div class="community-art">🌳🏀</div>
+  <div>
+   <div class="eyebrow dark">ZUSAMMEN MEHR ERLEBEN</div>
+   <h2>Eine Gemeinschaft, die verbindet.</h2>
+   <p>Bei NESTY geht es nicht nur um eine Wohnung. Es geht darum, Menschen zusammenzubringen und einen Ort zu schaffen, an dem jeder willkommen ist.</p>
+   <ul>
+    <li>Gemeinsame Aktivitäten und Events</li>
+    <li>Sport und Freizeit mit anderen</li>
+    <li>Neue Freundschaften schließen</li>
+    <li>Gemeinsam lernen und Ideen teilen</li>
+   </ul>
+   <a class="cta" href="#kontakt">Werde Teil von NESTY</a>
   </div>
  </div>
 </section>
 
-<section class="page" id="bookings">
- <div class="grid">
-  <div class="card span-6">
-   <h3 class="section-title">Nouvelle réservation</h3>
-   <form id="bookingForm">
-    <div class="field"><label>Espace à réserver</label><select id="space" required><option>PC Zone</option><option>Salle de sport</option><option>Social Lounge</option><option>Studentower Café</option><option>Salle de travail</option></select></div>
-    <div class="form-grid">
-     <div class="field"><label>Date</label><input id="bookDate" type="date" required></div>
-     <div class="field"><label>Heure</label><input id="bookTime" type="time" required></div>
-    </div>
-    <div class="field"><label>Durée</label><select id="duration"><option value="30">30 minutes</option><option value="60" selected>1 heure</option><option value="90">1 h 30</option><option value="120">2 heures</option></select></div>
-    <button class="btn" type="submit">Confirmer la réservation</button>
-   </form>
+<section class="prices" id="preise">
+ <div class="section-head">
+  <div class="eyebrow dark">TRANSPARENT & FAIR</div>
+  <h2>Einfach wohnen. Fair bezahlen.</h2>
+  <p>Wir möchten Studentenwohnen verständlich und planbar machen. Die genauen Preise hängen von der Wohnform und der Ausstattung ab.</p>
+ </div>
+ <div class="price-grid">
+  <article class="price-card"><h3>Privates Studio</h3><p>Für alle, die ihren eigenen Bereich bevorzugen.</p><ul><li>Privater Wohnraum</li><li>Eigener Rückzugsort</li><li>Gemeinschaftsbereiche inklusive Nutzung</li></ul></article>
+  <article class="price-card featured"><h3>Wohnen zu zweit</h3><p>Eine gute Mischung aus Privatsphäre und Gemeinschaft.</p><ul><li>Gemeinsamer Wohnbereich</li><li>Geteilte Kosten</li><li>Gemeinschaftsbereiche inklusive Nutzung</li></ul></article>
+  <article class="price-card"><h3>Wohnen zu dritt oder viert</h3><p>Mehr Gemeinschaft und eine praktische Wohnlösung.</p><ul><li>Mehrere Schlafzimmer</li><li>Gemeinsame Räume</li><li>Geteilte Kosten</li></ul></article>
+ </div>
+ <p class="price-note">Die konkreten Mietpreise und Vertragsbedingungen werden vor einer Buchung transparent angegeben.</p>
+</section>
+
+<section id="kontakt">
+ <div class="contact-grid">
+  <div>
+   <div class="eyebrow dark">WIR SIND FÜR DICH DA</div>
+   <h2>Dein neues Kapitel beginnt hier.</h2>
+   <p>Du hast Fragen zu unseren Wohnungen, Preisen oder Angeboten? Schreib uns eine Nachricht. Wir freuen uns darauf, von dir zu hören.</p>
+   <p>✉️ Kontakt – NESTY<br>📍 München, Deutschland</p>
   </div>
-  <div class="card span-6"><h3 class="section-title">Mes réservations</h3><div id="bookingList"></div></div>
- </div>
-</section>
-
-<section class="page" id="points">
- <div class="grid">
-  <div class="card span-6"><small class="muted">MON SOLDE</small><div class="points"><span id="pointBalance">120</span> ★</div><p class="muted">Tes points NEST accumulés.</p><div class="progress"><div id="pointProgress"></div></div><p class="muted">Cumule des points grâce à tes achats et à ta participation à la vie de la résidence.</p><button class="btn soft" onclick="earnPoints()">+10 points (simulation)</button></div>
-  <div class="card span-6"><h3 class="section-title">Récompenses</h3><div id="rewards"></div></div>
-  <div class="card span-12"><h3 class="section-title">Historique des points</h3><div id="pointHistory"></div></div>
- </div>
-</section>
-
-<section class="page" id="reports">
- <div class="grid">
-  <div class="card span-6"><h3 class="section-title">Nouveau signalement</h3>
-   <form id="reportForm">
-    <div class="field"><label>Type de problème</label><select id="reportType"><option>Propreté</option><option>Équipement défectueux</option><option>Problème technique</option><option>Bruit</option><option>Sécurité</option><option>Autre</option></select></div>
-    <div class="field"><label>Lieu concerné</label><input id="reportPlace" placeholder="Ex : PC Zone, étage 2..." required></div>
-    <div class="field"><label>Description</label><textarea id="reportText" placeholder="Explique le problème..." required></textarea></div>
-    <button class="btn" type="submit">Envoyer le signalement</button>
-   </form>
-  </div>
-  <div class="card span-6"><h3 class="section-title">Mes signalements envoyés</h3><div id="reportList"></div></div>
- </div>
-</section>
-
-<section class="page" id="groups">
- <div class="grid">
-  <div class="card span-12"><h3 class="section-title">Les groupes de la résidence</h3><p class="muted">Trouve des étudiants qui partagent tes centres d'intérêt.</p><div id="groupList"></div></div>
- </div>
-</section>
-
-<section class="page" id="profile">
- <div class="grid">
-  <div class="card span-6"><h3 class="section-title">Mon profil étudiant</h3>
-   <form id="profileForm">
-    <div class="field"><label>Prénom et nom</label><input id="profileName" placeholder="Ton nom" required></div>
-    <div class="field"><label>Adresse e-mail</label><input id="profileEmail" type="email" placeholder="prenom@email.com"></div>
-    <div class="field"><label>Logement / chambre</label><input id="profileRoom" placeholder="Ex : Bâtiment A - 204"></div>
-    <button class="btn" type="submit">Enregistrer mon profil</button>
-   </form>
-  </div>
-  <div class="card span-6"><h3 class="section-title">Paramètres</h3><p class="muted">Les données de cette démonstration sont enregistrées dans ton navigateur.</p><button class="btn red" onclick="resetData()">Réinitialiser les données de démo</button></div>
+  <form id="contactForm">
+   <h3>Schreib uns!</h3>
+   <label for="name">Dein Name</label>
+   <input id="name" required placeholder="Vor- und Nachname">
+   <label for="email">Deine E-Mail</label>
+   <input id="email" type="email" required placeholder="name@email.com">
+   <label for="subject">Thema</label>
+   <select id="subject"><option>Wohnungsanfrage</option><option>Preise und Angebote</option><option>Allgemeine Frage</option></select>
+   <label for="message">Deine Nachricht</label>
+   <textarea id="message" required placeholder="Wie können wir dir helfen?"></textarea>
+   <button class="cta" type="submit">Nachricht vorbereiten →</button>
+   <div class="notice" id="notice">Deine Nachricht wurde vorbereitet. Diese Demo versendet noch keine E-Mail.</div>
+  </form>
  </div>
 </section>
 </main>
-</div>
-<div class="toast" id="toast"></div>
+
+<footer>
+ <div><strong>NESTY</strong><p>Dein Zuhause. Deine Gemeinschaft.</p></div>
+ <div>© 2026 NESTY – Studentenwohnen neu gedacht.</div>
+ <div><a href="#home">Zurück nach oben ↑</a></div>
+</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem("nest_"+key))??fallback}catch{return fallback}};
-const save=(key,value)=>localStorage.setItem("nest_"+key,JSON.stringify(value));
-let bookings=read("bookings",[]),reports=read("reports",[]),points=read("points",120),history=read("history",[]),joined=read("joined",[]),badge=read("badge",true),profile=read("profile",{name:"Étudiant",email:"",room:""}),activity=read("activity",[]);
-const titles={home:["Bienvenue sur NEST PASS","Ton espace étudiant, tout simplement."],badge:["Mon badge","Ton badge étudiant."],bookings:["Réservations","Réserve les espaces de la résidence."],points:["NEST Points","Tes points et tes récompenses."],reports:["Signalements","Fais remonter les problèmes."],groups:["Groupes","La vie étudiante commence ici."],profile:["Mon profil","Tes informations personnelles."]};
-function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
-function log(message){activity.unshift({message,date:new Date().toLocaleString("fr-FR")});activity=activity.slice(0,8);save("activity",activity);renderActivity()}
-function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));$("pageTitle").textContent=titles[id][0];$("pageSub").textContent=titles[id][1];renderAll();window.scrollTo(0,0)}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function toggleBadge(){badge=!badge;save("badge",badge);renderAll();toast(badge?"Badge activé (démo)":"Badge désactivé (démo)")}
-function renderBookings(){const el=$("bookingList");$("homeBookings").textContent=bookings.length;if(!bookings.length){el.innerHTML='<div class="empty"><b>Aucune réservation</b>Tu n’as encore rien réservé.</div>';return}el.innerHTML=bookings.map((b,i)=>`<div class="item"><div class="row"><b>${escapeHTML(b.space)}</b><span class="tag green">Confirmée</span></div><p class="muted">${escapeHTML(b.date)} à ${escapeHTML(b.time)} · ${b.duration} min</p><button class="btn red small" onclick="cancelBooking(${i})">Annuler</button></div>`).join("")}
-function cancelBooking(i){bookings.splice(i,1);save("bookings",bookings);log("Réservation annulée");renderAll();toast("Réservation annulée")}
-$("bookingForm").addEventListener("submit",e=>{e.preventDefault();const b={space:$("space").value,date:$("bookDate").value,time:$("bookTime").value,duration:Number($("duration").value)};if(new Date(b.date+"T"+b.time)<new Date()){toast("Choisis une date et une heure futures.");return}const start=new Date(b.date+"T"+b.time).getTime(),end=start+b.duration*60000;const conflict=bookings.some(x=>{if(x.date!==b.date||x.space!==b.space)return false;const s=new Date(x.date+"T"+x.time).getTime(),z=s+x.duration*60000;return start<z&&end>s});if(conflict){toast("Tu as déjà une réservation qui chevauche cet horaire.");return}bookings.push(b);save("bookings",bookings);log("Réservation créée : "+b.space);e.target.reset();$("bookDate").value=new Date().toISOString().slice(0,10);renderAll();toast("Réservation enregistrée !")});
-function addPoints(amount,reason){points+=amount;save("points",points);history.unshift({amount,reason,date:new Date().toLocaleDateString("fr-FR")});save("history",history);log(reason);renderAll()}
-function earnPoints(){addPoints(10,"Points de démonstration ajoutés");toast("+10 points ajoutés !")}
-const rewards=[{name:"Boisson au Café",cost:50},{name:"Snack",cost:80},{name:"Bon d'achat de 2 €",cost:150}];
-function redeem(i){const r=rewards[i];if(points<r.cost){toast("Tu n'as pas assez de points.");return}if(!confirm("Échanger "+r.cost+" points contre : "+r.name+" ?"))return;addPoints(-r.cost,"Récompense : "+r.name);toast("Récompense échangée (démo)")}
-function renderPoints(){$("pointBalance").textContent=points;$("homePoints").textContent=points;$("pointProgress").style.width=Math.min(100,points%200/2)+"%";$("rewards").innerHTML=rewards.map((r,i)=>`<div class="item row"><div><b>${r.name}</b><div class="muted">${r.cost} points</div></div><button class="btn soft small" onclick="redeem(${i})">Échanger</button></div>`).join("");$("pointHistory").innerHTML=history.length?history.map(h=>`<div class="item row"><div><b>${escapeHTML(h.reason)}</b><div class="muted">${h.date}</div></div><b style="color:${h.amount>=0?'#168457':'#d34859'}">${h.amount>0?'+':''}${h.amount} ★</b></div>`).join(""):'<div class="empty">Aucun mouvement pour le moment.</div>'}
-$("reportForm").addEventListener("submit",e=>{e.preventDefault();reports.unshift({type:$("reportType").value,place:$("reportPlace").value,description:$("reportText").value,date:new Date().toLocaleString("fr-FR"),status:"Envoyé"});save("reports",reports);log("Signalement envoyé : "+$("reportType").value);e.target.reset();renderReports();toast("Signalement envoyé !")});
-function deleteReport(i){if(!confirm("Supprimer ce signalement de la démo ?"))return;reports.splice(i,1);save("reports",reports);renderReports();toast("Signalement supprimé")}
-function renderReports(){$("reportList").innerHTML=reports.length?reports.map((r,i)=>`<div class="item"><div class="row"><b>${escapeHTML(r.type)}</b><span class="tag orange">${escapeHTML(r.status)}</span></div><p class="muted">${escapeHTML(r.place)} · ${r.date}</p><p>${escapeHTML(r.description)}</p><button class="btn red small" onclick="deleteReport(${i})">Supprimer</button></div>`).join(""):'<div class="empty"><b>Aucun signalement</b>Tes signalements apparaîtront ici.</div>'}
-const groups=[{name:"Sport & Fitness",desc:"Entraînements, sport et défis.",icon:"⚽"},{name:"Gaming Club",desc:"Jeux vidéo, tournois et rencontres.",icon:"🎮"},{name:"Study Together",desc:"Révisions et sessions de travail.",icon:"📚"},{name:"Sorties & Rencontres",desc:"Découvrir la ville ensemble.",icon:"🌆"},{name:"Musique & Créativité",desc:"Musique, dessin et projets.",icon:"🎨"}];
-function toggleGroup(i){joined=joined.includes(i)?joined.filter(x=>x!==i):[...joined,i];save("joined",joined);log((joined.includes(i)?"Groupe rejoint : ":"Groupe quitté : ")+groups[i].name);renderGroups();toast(joined.includes(i)?"Tu as rejoint le groupe !":"Tu as quitté le groupe.")}
-function renderGroups(){$("groupList").innerHTML=groups.map((g,i)=>`<div class="item row"><div style="display:flex;align-items:center;gap:13px"><div class="stat-icon">${g.icon}</div><div><b>${g.name}</b><div class="muted">${g.desc}</div></div></div><button class="btn ${joined.includes(i)?'green':'soft'} small" onclick="toggleGroup(${i})">${joined.includes(i)?"✓ Rejoint":"Rejoindre"}</button></div>`).join("")}
-$("profileForm").addEventListener("submit",e=>{e.preventDefault();profile={name:$("profileName").value,email:$("profileEmail").value,room:$("profileRoom").value};save("profile",profile);log("Profil mis à jour");renderProfile();toast("Profil enregistré !")});
-function renderProfile(){$("profileName").value=profile.name;$("profileEmail").value=profile.email;$("profileRoom").value=profile.room;$("avatar").textContent=(profile.name||"E").trim().charAt(0).toUpperCase();$("badgeName").textContent=(profile.name||"ÉTUDIANT").toUpperCase();$("homeBadge").textContent=badge?"Actif":"Inactif";$("badgeStatus").textContent=badge?"ACTIF":"INACTIF";$("badgeStatus").className=badge?"tag green":"tag red"}
-function renderActivity(){$("activity").innerHTML=activity.length?activity.slice(0,5).map(a=>`<div class="item"><b>${escapeHTML(a.message)}</b><div class="muted">${a.date}</div></div>`).join(""):'<div class="empty"><b>Tout est calme !</b>Tes activités apparaîtront ici.</div>'}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function resetData(){if(!confirm("Effacer toutes les données de démonstration ?"))return;["bookings","reports","points","history","joined","badge","profile","activity"].forEach(k=>localStorage.removeItem("nest_"+k));bookings=[];reports=[];points=120;history=[];joined=[];badge=true;profile={name:"Étudiant",email:"",room:""};activity=[];renderAll();toast("Données réinitialisées")}
-function renderAll(){renderBookings();renderPoints();renderReports();renderGroups();renderProfile();renderActivity()}
-$("bookDate").value=new Date().toISOString().slice(0,10);
-renderAll();
+function toggleMenu(){document.getElementById("nav").classList.toggle("open")}
+function closeMenu(){document.getElementById("nav").classList.remove("open")}
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("name").value;
+ const email=document.getElementById("email").value;
+ const subject=document.getElementById("subject").value;
+ const message=document.getElementById("message").value;
+ const body="Name: "+name+"\nE-Mail: "+email+"\nThema: "+subject+"\n\n"+message;
+ document.getElementById("notice").style.display="block";
+ const mail="mailto:?subject="+encodeURIComponent("NESTY – "+subject)+"&body="+encodeURIComponent(body);
+ const link=document.createElement("a");
+ link.href=mail;
+ link.click();
+});
 </script>
 </body>
 </html>
